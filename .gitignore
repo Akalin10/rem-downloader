@@ -42,3 +42,12 @@ qa_download_session.py
 Thumbs.db
 Desktop.ini
 *.lnk
+
+/desktop/.venv/
+/desktop/downloads/
+/desktop/Cookies/
+/desktop/Rem Downloader.exe
+/desktop/__pycache__/
+/desktop/**/*.pyc
+/desktop/*.zip
+/desktop/settings.json

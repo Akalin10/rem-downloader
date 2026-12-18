@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; connect-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'">
+  <title>Rem Downloader</title>
+  <link rel="icon" href="rem-brand.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="helpers.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <img id="wallpaper" class="wallpaper" aria-hidden="true" alt="" hidden>
+  <div class="wallpaper-scrim" aria-hidden="true"></div>
+  <div class="frame" id="frame">
+    <header class="top glass">
+      <div class="brand"><img src="rem-brand.png" width="29" height="29" alt=""><span>Rem Downloader</span></div>
+      <nav class="nav" id="nav" aria-label="主导航"><span class="nav-highlight" aria-hidden="true"></span>
+        <button class="nav-item selected" type="button" id="nav-home" data-page="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m3.5 10 8.5-6.5 8.5 6.5v9a1 1 0 0 1-1 1h-5v-5h-5v5h-5a1 1 0 0 1-1-1z"/></svg>首页</button>
+        <button class="nav-item" type="button" id="nav-settings" data-page="settings"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/><path class="solid" d="M8 7h.01m8 5h.01M9 17h.01"/></svg>设置</button>
+      </nav>
+    </header>
+    <main>
+      <section class="page home" id="home" data-view="home" aria-labelledby="home-title">
+        <header class="hero" id="hero">
+          <div class="mascot"><img src="rem-brand.png" alt="雷姆"></div>
+          <h1 id="home-title">Rem <span>Downloader</span></h1>
+        </header>
+        <form class="capture glass" id="link-form">
+          <div class="platform" id="platform" title="视频链接" aria-label="视频链接"></div>
+          <input id="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="视频链接" placeholder="粘贴视频链接">
+          <button class="button primary" id="download" type="submit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5v11m-4-4 4 4 4-4M5 15v4a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-4"/></svg>下载</button>
+        </form>
+        <div id="link-status" class="status" role="status" hidden></div>
+        <section id="media" class="media glass rise" aria-label="素材信息" hidden>
+          <div class="thumb"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><img id="thumbnail" referrerpolicy="no-referrer" alt="" hidden></div>
+          <div class="metadata">
+            <div class="media-provider" id="provider"></div>
+            <h2 id="media-title">—</h2>
+            <dl><div><dt>作者</dt><dd id="author">—</dd></div><div><dt>时长</dt><dd id="duration">—</dd></div><div><dt>大小</dt><dd id="filesize">—</dd></div></dl>
+          </div>
+        </section>
+        <section id="options" class="options glass rise" aria-label="下载选项" hidden>
+          <h2>下载类型</h2>
+          <div class="type-list" id="types" role="group" aria-label="下载类型"></div>
+          <div class="parameters" id="parameters" hidden>
+            <h2>下载参数</h2>
+            <div class="fields" id="fields"></div>
+          </div>
+        </section>
+        <section class="queue glass rise" id="queue" aria-label="下载任务" hidden><h2>下载任务</h2><div id="jobs"></div></section>
+        <section class="sources glass rise" id="sources" aria-labelledby="source-heading" hidden>
+          <div class="section-top"><h2 id="source-heading">源格式</h2><span class="format-count" id="format-count"></span></div>
+          <div id="format-list" class="format-list"></div>
+        </section>
+      </section>
+      <section class="page settings" id="settings" data-view="settings" aria-labelledby="settings-title" hidden>
+        <header class="page-head"><div><h1 id="settings-title">设置</h1><div class="page-accent"></div></div><span id="save-status" class="setting-feedback" role="status" hidden></span></header>
+        <div class="settings-group glass">
+          <h2>下载位置</h2>
+          <div class="setting-row"><label for="setting-output">保存目录</label><div class="setting-input"><input id="setting-output" type="text" autocomplete="off" disabled><button class="button quiet small" data-pick="output" type="button" disabled>选择</button></div><button class="button quiet small" id="open-output" type="button" disabled>打开目录</button></div>
+        </div>
+        <div class="settings-group glass">
+          <div class="section-top"><h2>下载工具</h2><button class="button quiet small" id="refresh-tools" type="button">重新检测</button></div>
+          <div class="tool-list" id="tool-list" aria-live="polite"></div>
+          <details class="manual-tools">
+            <summary>手动设置</summary>
+            <div class="setting-row"><label for="settings-backend">yt-dlp 来源</label><div class="setting-input picker-host" id="backend-picker"></div></div>
+            <div class="setting-row"><label for="setting-ffmpeg">FFmpeg 路径</label><div class="setting-input"><input id="setting-ffmpeg" type="text" autocomplete="off" disabled placeholder="自动检测"><button class="button quiet small" data-pick="ffmpeg" type="button" disabled>选择</button></div></div>
+          </details>
+        </div>
+        <div class="settings-group glass">
+          <div class="section-top"><h2>平台 Cookies</h2><button class="button primary icon-add" id="add-cookie" type="button" aria-label="导入 Cookie" title="导入 Cookie"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
+          <div id="cookie-rows" class="cookie-list" aria-live="polite"></div>
+          <p id="cookie-feedback" class="cookie-feedback" role="status" hidden></p>
+        </div>
+        <div class="settings-group glass">
+          <h2>界面</h2>
+          <div class="setting-row toggle-row"><label for="setting-theme">夜间模式</label><input class="switch" type="checkbox" id="setting-theme" role="switch" disabled></div>
+          <div class="setting-row toggle-row"><label for="setting-wallpaper">自定义壁纸</label><input class="switch" type="checkbox" id="setting-wallpaper" role="switch" disabled></div>
+          <div class="setting-row wallpaper-pickers"><button class="button quiet small" id="choose-wallpaper" type="button" disabled>选择壁纸</button><button class="button quiet small" id="clear-wallpaper" type="button" disabled>移除壁纸</button></div>
+          <div class="setting-row brightness-row"><label for="setting-brightness">壁纸亮度</label><input id="setting-brightness" type="range" min="0" max="100" value="100" disabled><output for="setting-brightness" id="brightness-value">100%</output></div>
+          <div class="setting-row toggle-row"><label for="setting-variation">启动时随机背景</label><input class="switch" type="checkbox" id="setting-variation" role="switch" disabled></div>
+          <div class="setting-row toggle-row"><label for="setting-command">显示诊断信息</label><input class="switch" type="checkbox" id="setting-command" role="switch" disabled></div>
+        </div>
+        <footer class="footnote">Rem Downloader <span id="edition">GUI 1.0.4</span></footer>
+      </section>
+    </main>
+  </div>
+  <dialog id="cookie-dialog" class="cookie-dialog" aria-labelledby="cookie-heading">
+    <div class="cookie-dialog-content">
+      <div class="section-top"><h2 id="cookie-heading">导入 Cookie</h2><button class="button quiet small" type="button" id="close-cookie">关闭</button></div>
+      <div class="cookie-pick-list" id="cookie-pick-list" role="group" aria-label="选择平台"></div>
+      <div class="cookie-actions"><button class="button primary" id="cookie-pick-file" type="button" disabled>选择文件</button></div>
+    </div>
+  </dialog>
+</body>
+</html>
